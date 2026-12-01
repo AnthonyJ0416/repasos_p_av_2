@@ -1,7 +1,5 @@
 package ec.edu.uce.pa.grupo.u2;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.application.PedidoService;
@@ -20,7 +18,7 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        Optional<Pedido> readByNumberNamed = this.pedidoService.buscarPorNumeroNative("PED-0001");
+        Optional<Pedido> readByNumberNamed = this.pedidoService.readByNumberNamed("PED-0001");
         if (readByNumberNamed.isPresent()) {
             System.out.println("Pedido encontrado  "
                     + readByNumberNamed.get());

@@ -38,12 +38,12 @@ public class PedidoService {
     }
 
     public Optional<Pedido> readByNumberNamed(String numero) {
-        return this.readByNumberNamed(numero);
+        return this.pedidoRepository.readByNumberNamed(numero);
     }
 
     public Optional<Pedido> readByProductNamed(String producto) {
 
-        return this.readByProductNamed(producto);
+        return this.pedidoRepository.readByProductNamed(producto);
     }
 
     public List<Pedido> readAllNative() {
