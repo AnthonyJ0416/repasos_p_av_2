@@ -46,8 +46,14 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     public Optional<Pedido> readByNumber(String numero) {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
-        query.setParameter("numroVariable", numero);
-        return Optional.ofNullable(query.getSingleResult());
+        query.setParameter("numeroVariable", numero);
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+
+            pedido = query.getResultList().get(0);
+
+        }
+        return Optional.ofNullable(pedido);
     }
 
     @Override
@@ -79,5 +85,35 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 Pedido.class);
 
         return myQuery.getResultList();
+    }
+
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+
+            pedido = miQuery.getResultList().get(0);
+
+        }
+        return Optional.ofNullable(pedido);
+
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String producto) {
+
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+
+            pedido = miQuery.getResultList().get(0);
+
+        }
+        return Optional.ofNullable(pedido);
+
     }
 }

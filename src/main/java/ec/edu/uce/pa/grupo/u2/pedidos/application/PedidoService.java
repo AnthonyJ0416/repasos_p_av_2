@@ -7,7 +7,6 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -36,6 +35,15 @@ public class PedidoService {
 
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        return this.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> readByProductNamed(String producto) {
+
+        return this.readByProductNamed(producto);
     }
 
     public List<Pedido> readAllNative() {
