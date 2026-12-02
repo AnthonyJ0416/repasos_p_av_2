@@ -13,22 +13,32 @@ public interface PedidoRepository {
     // Read por id
     public Optional<Pedido> read(Integer id);
 
-    public Optional<Pedido> readByNumber(String numero);
-
-    public List<Pedido> readAll();
-
-    public Optional<Pedido> readByNumberNative(String numero);
-
-    public List<Pedido> readAllNative();
-
-    public Optional<Pedido> readByNumberNamed(String numero);
-
-    public Optional<Pedido> readByProductNamed(String producto);
-
     // Update
     public void update(Pedido pedido);
 
     // Delete
     public void delete(Integer id);
+
+    public Optional<Pedido> readByNumber(String numero);
+
+    public List<Pedido> readAll();
+
+    // buscar por numero Native
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    // buscar todos Native
+    public List<Pedido> readAllNative();
+
+    // busacra por numero Named
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    // buscar por producto named
+    public Optional<Pedido> readByProductNamed(String producto);
+
+    // buscar por numero Named Native
+    public Optional<Pedido> readByNumberNamedNative(String numero);
+
+    // buscar por producto Named Native
+    public Optional<Pedido> readByProductNamedNative(String producto);
 
 }

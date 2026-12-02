@@ -64,6 +64,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return query.getResultList();
     }
 
+    // buscar por numero native
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
 
@@ -77,6 +78,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    // buscar todo native
     @Override
     public List<Pedido> readAllNative() {
 
@@ -87,6 +89,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return myQuery.getResultList();
     }
 
+    // buscar por numero Named
     @Override
     public Optional<Pedido> readByNumberNamed(String numero) {
 
@@ -102,6 +105,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    // buscar por producto Named
     @Override
     public Optional<Pedido> readByProductNamed(String producto) {
 
@@ -112,6 +116,37 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
             pedido = miQuery.getResultList().get(0);
 
+        }
+        return Optional.ofNullable(pedido);
+
+    }
+
+    // buscar por numero Named Native
+
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+
+        TypedQuery<Pedido> myQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative",
+                Pedido.class);
+        myQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            pedido = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+
+    }
+
+    // buscar por producto Named Native
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+
+        TypedQuery<Pedido> myQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative",
+                Pedido.class);
+        myQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            pedido = myQuery.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
 
